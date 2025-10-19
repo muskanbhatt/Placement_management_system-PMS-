@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Company</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+  <h2>Add New Company</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label>Name</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Position</label>
+      <input type="text" name="position" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Description</label>
+      <textarea name="description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+      <label>Salary</label>
+      <input type="text" name="salary" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Location</label>
+      <input type="text" name="location" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Min CGPA</label>
+      <input type="number" step="0.1" name="min_cgpa" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Allowed Branches (comma separated)</label>
+      <input type="text" name="allowed_branches" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Application Deadline</label>
+      <input type="datetime-local" name="application_deadline" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Add Company</button>
+    <a href="/admin_dashboard" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand">Add Project</span>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <div class="card shadow-lg mx-auto" style="max-width: 600px;">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Enter Project Details</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_project') }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-bold">Project Name (Title)</label>
+                        <input type="text" id="title" name="title" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-bold">Description</label>
+                        <textarea id="description" name="description" class="form-control" rows="4" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="technologies_used" class="form-label fw-bold">Technologies Used (e.g., Python, React, SQL)</label>
+                        <input type="text" id="technologies_used" name="technologies_used" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="project_link" class="form-label fw-bold">GitHub/Project Link</label>
+                        <input type="url" id="project_link" name="project_link" class="form-control" placeholder="https://github.com/your-project">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="start_date" class="form-label fw-bold">Start Date</label>
+                            <input type="date" id="start_date" name="start_date" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="end_date" class="form-label fw-bold">End Date</label>
+                            <input type="date" id="end_date" name="end_date" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="status" class="form-label fw-bold">Status</label>
+                        <select id="status" name="status" class="form-select">
+                            <option value="Completed">Completed</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Planned">Planned</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 mb-2">Save Project</button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary w-100">Cancel / Back to Dashboard</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
